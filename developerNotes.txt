@@ -1,0 +1,45 @@
+Source files:
+	pointcould.c -this file is where the logic for generating a bitmap and populating it is done
+		Functions:
+			-stat1(): This function goes unused at this time. It's perpouse was to find the largest
+			height out of a list of hieghts, and output to the output stream the x y values for the
+			largest point and the x y for the smallest point as well as the average height.
+
+			-readPointCloudData(FILE,int*,List*): This function takes in a FILE pointer that is the input
+			for the function. It also takes in an int pointer and list pointer. The input must follow the pattern
+			of the first line being the number of columbs on the data set, and then all lines after words must being
+			double double double. This function reads thoughs inputs and generates pcd_t structures saving the x
+			y and z values to their respective locations in pcd_t, ie x,y,z. This function closes the file upon completion
+
+			-imagePointCloudData(List*,int,char*): This function takes in a list that has been constructed and has information
+			within it and makes a bitmap of it in grey scale. The color is calculated dependent on the height gradient of the 
+			points provided. The highest elevations are closer to white, with the largest being pure white, and the lowers values
+			are greyer, with the lowest being black. It saves the bitmap made as "out.gif". htis bit map takes in negative values for 
+			the Z quordinate, and can handle negative x y's so long as the range is maintained between whatever the pixel ratio is. IE 
+			if you have a 1000x1000 bit map, the range generated between the x and y quordinates maintains that they are within the 
+			range of 0-999.
+
+	Util.c -this file contains the information and logic for the list structure that was made
+		Functions:
+			-allocateArray(int,int) This function takes in two ints as the rows and columbs of a 
+			two dimentional array. It then allocates memory for this. Within the program this goes 
+			unused for now.
+
+			-int listInit(List*,int): this function takes in a pointer to a list structer and then the amount of space that an element could
+			take up that is going to be saved. if it fails it returns 0, else 1
+
+			-void addToEnd(list*, void*): this function takes in the list that is going to have the element added to the next available location
+			if the list is full it doubles the length of the list and then adds the item to the list;
+
+			-void* listGet(list*, int): This function get's the value stored at the index of int. 
+
+	bmp.c: this file was imported from a git hub... I'm scared by it; I fear no man... but this thing. It scares me.
+
+	
+	pointcloud.h -the header file for pointcloud.c Containing the prototype for stats and
+	decleration protection
+Data Structures:
+	-The struct pcd_t: is a structure that has 3 doubles x,y,z and 4 pointers to other pcd_t
+	structures. Those are unused, but the doubles are being used at this moment. 
+	-An expanding list is used to store data. It starts at a base of 10 elements and doubles 
+	when it is full. THIS IS FOUND IN POINTCLOUD.H
